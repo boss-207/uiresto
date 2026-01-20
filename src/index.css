@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Java Swing-inspired Design System */
+
+@layer base {
+  :root {
+    /* Swing-like gray color palette */
+    --background: 220 14% 92%;
+    --foreground: 220 20% 20%;
+
+    --card: 220 14% 96%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 220 14% 96%;
+    --popover-foreground: 220 20% 20%;
+
+    /* Classic blue accent like Java */
+    --primary: 216 80% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 85%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 220 14% 88%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 216 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Swing-like borders */
+    --border: 220 15% 75%;
+    --input: 220 15% 80%;
+    --ring: 216 80% 45%;
+
+    --radius: 0.25rem;
+
+    /* Swing frame colors */
+    --frame-header: 216 60% 35%;
+    --frame-header-foreground: 0 0% 100%;
+    
+    /* Table colors */
+    --table-header: 220 14% 85%;
+    --table-row-even: 220 14% 98%;
+    --table-row-odd: 220 14% 94%;
+    --table-border: 220 15% 70%;
+
+    /* Success/Warning */
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 50%;
+    --warning-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 220 20% 15%;
+    --foreground: 220 14% 92%;
+
+    --card: 220 20% 18%;
+    --card-foreground: 220 14% 92%;
+
+    --popover: 220 20% 18%;
+    --popover-foreground: 220 14% 92%;
+
+    --primary: 216 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 25%;
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 220 20% 22%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 216 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 30%;
+    --input: 220 20% 28%;
+    --ring: 216 80% 55%;
+
+    --frame-header: 216 50% 30%;
+    --frame-header-foreground: 0 0% 100%;
+
+    --table-header: 220 20% 25%;
+    --table-row-even: 220 20% 20%;
+    --table-row-odd: 220 20% 18%;
+    --table-border: 220 20% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+}
+
+/* Swing-like button styles */
+@layer components {
+  .swing-button {
+    @apply px-4 py-1.5 text-sm font-medium rounded-sm transition-all duration-100;
+    @apply bg-secondary text-secondary-foreground;
+    @apply border-2 border-t-white border-l-white border-r-gray-400 border-b-gray-400;
+    @apply hover:bg-muted active:border-t-gray-400 active:border-l-gray-400 active:border-r-white active:border-b-white;
+  }
+
+  .swing-button-primary {
+    @apply swing-button bg-primary text-primary-foreground;
+    @apply border-t-blue-300 border-l-blue-300 border-r-blue-800 border-b-blue-800;
+    @apply hover:bg-accent;
+  }
+
+  .swing-button-danger {
+    @apply swing-button bg-destructive text-destructive-foreground;
+    @apply border-t-red-300 border-l-red-300 border-r-red-800 border-b-red-800;
+  }
+
+  .swing-input {
+    @apply px-2 py-1 text-sm bg-white border-2 rounded-sm;
+    @apply border-t-gray-400 border-l-gray-400 border-r-white border-b-white;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50;
+  }
+
+  .swing-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .swing-frame {
+    @apply bg-card rounded-sm shadow-lg overflow-hidden;
+    @apply border-2 border-t-white border-l-white border-r-gray-400 border-b-gray-400;
+  }
+
+  .swing-frame-header {
+    @apply px-3 py-2 text-sm font-semibold;
+    @apply bg-[hsl(var(--frame-header))] text-[hsl(var(--frame-header-foreground))];
+    background: linear-gradient(180deg, hsl(216 60% 45%) 0%, hsl(216 60% 35%) 100%);
+  }
+
+  .swing-panel {
+    @apply p-4 bg-card;
+  }
+
+  .swing-table {
+    @apply w-full text-sm border-collapse;
+  }
+
+  .swing-table th {
+    @apply px-3 py-2 text-left font-semibold;
+    @apply bg-[hsl(var(--table-header))] border border-[hsl(var(--table-border))];
+  }
+
+  .swing-table td {
+    @apply px-3 py-2 border border-[hsl(var(--table-border))];
+  }
+
+  .swing-table tr:nth-child(even) td {
+    @apply bg-[hsl(var(--table-row-even))];
+  }
+
+  .swing-table tr:nth-child(odd) td {
+    @apply bg-[hsl(var(--table-row-odd))];
+  }
+
+  .swing-table tr:hover td {
+    @apply bg-primary/10;
+  }
+
+  .swing-table tr.selected td {
+    @apply bg-primary/20;
+  }
+
+  .swing-combobox {
+    @apply swing-input pr-8 appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+  }
+
+  .swing-menu-button {
+    @apply w-full py-3 px-6 text-left text-base font-medium;
+    @apply bg-secondary text-secondary-foreground rounded-sm;
+    @apply border-2 border-t-white border-l-white border-r-gray-400 border-b-gray-400;
+    @apply hover:bg-muted active:border-t-gray-400 active:border-l-gray-400 active:border-r-white active:border-b-white;
+    @apply transition-all duration-100;
+  }
+}

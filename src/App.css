@@ -1,0 +1,251 @@
+/* ============================================
+   Application de Gestion de Restaurant
+   Style simulant Java Swing - Adapté Desktop
+   ============================================ */
+
+/* Reset du root pour plein écran */
+#root {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* ============= SwingFrame (JFrame) ============= */
+.swing-frame {
+  background: hsl(var(--muted));
+  border: 2px outset hsl(var(--border));
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.swing-frame-header {
+  background: linear-gradient(180deg, hsl(217 71% 53%), hsl(217 71% 43%));
+  color: white;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.swing-panel {
+  padding: 16px;
+  background: hsl(var(--background));
+}
+
+/* ============= SwingButton (JButton) ============= */
+.swing-button {
+  background: linear-gradient(180deg, hsl(var(--muted)) 0%, hsl(var(--border)) 100%);
+  border: 2px outset hsl(var(--border));
+  padding: 6px 16px;
+  font-size: 13px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.swing-button:hover {
+  background: linear-gradient(180deg, hsl(var(--accent)) 0%, hsl(var(--muted)) 100%);
+}
+
+.swing-button:active {
+  border-style: inset;
+  transform: translateY(1px);
+}
+
+.swing-button-primary {
+  background: linear-gradient(180deg, hsl(217 91% 60%), hsl(217 91% 50%));
+  color: white;
+  border-color: hsl(217 91% 40%);
+}
+
+.swing-button-primary:hover {
+  background: linear-gradient(180deg, hsl(217 91% 65%), hsl(217 91% 55%));
+}
+
+.swing-button-danger {
+  background: linear-gradient(180deg, hsl(0 84% 60%), hsl(0 84% 50%));
+  color: white;
+  border-color: hsl(0 84% 40%);
+}
+
+.swing-button-danger:hover {
+  background: linear-gradient(180deg, hsl(0 84% 65%), hsl(0 84% 55%));
+}
+
+/* ============= SwingInput (JTextField) ============= */
+.swing-input {
+  border: 2px inset hsl(var(--border));
+  background: white;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.swing-input:focus {
+  outline: none;
+  border-color: hsl(217 91% 60%);
+  box-shadow: 0 0 0 1px hsl(217 91% 60% / 0.3);
+}
+
+.swing-label {
+  font-size: 13px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: hsl(var(--foreground));
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* ============= SwingTable (JTable) ============= */
+.swing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: white;
+}
+
+.swing-table th {
+  background: linear-gradient(180deg, hsl(var(--muted)) 0%, hsl(var(--border)) 100%);
+  border: 1px solid hsl(var(--border));
+  padding: 6px 10px;
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.swing-table td {
+  border: 1px solid hsl(var(--border));
+  padding: 6px 10px;
+}
+
+.swing-table tr:nth-child(even) {
+  background: hsl(var(--muted) / 0.3);
+}
+
+.swing-table tr:hover {
+  background: hsl(217 91% 60% / 0.1);
+}
+
+.swing-table tr.selected {
+  background: hsl(217 91% 60%);
+  color: white;
+}
+
+.swing-table tr.selected:hover {
+  background: hsl(217 91% 55%);
+}
+
+/* ============= SwingComboBox (JComboBox) ============= */
+.swing-combobox {
+  border: 2px inset hsl(var(--border));
+  background: white;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 28px;
+}
+
+.swing-combobox:focus {
+  outline: none;
+  border-color: hsl(217 91% 60%);
+}
+
+/* ============= SwingDialog (JOptionPane) ============= */
+.swing-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.swing-dialog {
+  background: hsl(var(--muted));
+  border: 2px outset hsl(var(--border));
+  min-width: 320px;
+  max-width: 480px;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.swing-dialog-header {
+  background: linear-gradient(180deg, hsl(217 71% 53%), hsl(217 71% 43%));
+  color: white;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.swing-dialog-content {
+  padding: 20px;
+  background: hsl(var(--background));
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.swing-dialog-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.swing-dialog-message {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.swing-dialog-buttons {
+  padding: 12px 20px;
+  background: hsl(var(--muted));
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid hsl(var(--border));
+}
+
+/* ============= Menu Buttons ============= */
+.swing-menu-button {
+  width: 100%;
+  background: linear-gradient(180deg, hsl(var(--muted)) 0%, hsl(var(--border)) 100%);
+  border: 2px outset hsl(var(--border));
+  padding: 14px 20px;
+  font-size: 15px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  cursor: pointer;
+  transition: all 0.1s;
+  text-align: left;
+}
+
+.swing-menu-button:hover {
+  background: linear-gradient(180deg, hsl(var(--accent)) 0%, hsl(var(--muted)) 100%);
+}
+
+.swing-menu-button:active {
+  border-style: inset;
+}
+
+/* ============= Utilitaires ============= */
+.text-success {
+  color: hsl(142 71% 45%);
+}
+
+.bg-success\/10 {
+  background-color: hsl(142 71% 45% / 0.1);
+}
+
+.border-success\/30 {
+  border-color: hsl(142 71% 45% / 0.3);
+}
+
+/* Success color variable */
+:root {
+  --success: 142 71% 45%;
+}
